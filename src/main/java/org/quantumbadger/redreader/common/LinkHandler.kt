@@ -239,6 +239,15 @@ object LinkHandler {
 			}
 		}
 
+		if (redditURL == null && "reddit".equals(normalUrl.scheme, ignoreCase = true)) {
+			// RedReader itself handles the reddit:// scheme (see the
+			// LinkDispatchActivity intent filter), so handing an
+			// unrecognised reddit:// link to a browser would just
+			// dispatch it straight back here in a loop.
+			quickToast(activity, R.string.error_no_suitable_apps_available)
+			return
+		}
+
 		// Use a browser
 
 		// For RedGifs, use the compact embedded player rather than the full site
